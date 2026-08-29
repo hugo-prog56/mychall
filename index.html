@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>???</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+  .center {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+    color: #111; /* presque invisible sur fond noir */
+    font-size: 14px;
+    user-select: none;
+  }
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: #0f0;
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+
+</head>
+<body>
+
+  <div class="center">
+    il n'y a rien à voir ici <span class="cursor"></span>
+  </div>
+
+  <div id="totally-empty-div"
+       style="display:none;"
+       data-secret="R2JhIGNuZWVudmEgcmZnIFVodGIgVGh2eXluZXE=">
+  </div>
+
+  <script>
+// Petit clin d'œil pour ceux qui ouvrent la console
+//
+//
+// Pour t'aider dans la 2ème étape :
+//
+// function rot13(str) {
+//    return str.replace(/[a-zA-Z]/g, c =>
+//    String.fromCharCode((c <= 'Z' ? 90 : 122) >= (c.charCodeAt(0) + 13) ? c.charCodeAt(0) + 13 : c.charCodeAt(0) - 13)
+//   );
+// }
+// rot13("--Ton mot à déchiffrer--")
+    
+    console.log(
+      "%cIndice : le secret est caché dans un attribut du DOM. Il a été encodé deux fois...",
+      "color:#0f0;"
+    );
+    console.log(
+      "%cAstuce : atob() peut décoder du Base64. Et un très vieux chiffre romain aimait décaler les lettres de 13 crans...",
+      "color:#888; font-style:italic;"
+    );
+  </script>
+
+</body>
+</html>
